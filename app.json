@@ -1,0 +1,49 @@
+{
+  "name": "job-automation-system",
+  "version": "1.0.0",
+  "description": "Automate job posting across LinkedIn, Internshala, and Naukri",
+  "main": "main.py",
+  "author": "Your Name",
+  "license": "MIT",
+  "python_version": ">=3.8",
+  "dependencies": {
+    "required": [
+      "asyncio",
+      "playwright",
+      "selenium"
+    ],
+    "optional": [
+      "schedule",
+      "python-dotenv",
+      "cryptography"
+    ],
+    "development": [
+      "pytest",
+      "pytest-asyncio",
+      "black",
+      "flake8",
+      "mypy"
+    ]
+  },
+  "platforms": [
+    "linkedin",
+    "internshala",
+    "naukri"
+  ],
+  "actions": [
+    "post_job",
+    "close_dead_jobs",
+    "delete_jobs",
+    "invite_applicants",
+    "maintain_active_job",
+    "login_only",
+    "check_cookies"
+  ],
+  "config_structure": {
+    "config/": "Configuration files",
+    "data/": "Data storage",
+    "cookies/": "Authentication cookies",
+    "logs/": "Execution logs",
+    "templates/": "Message templates"
+  }
+}

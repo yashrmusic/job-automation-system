@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Job Automation System{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h2>Create Account</h2>
+                <p class="text-muted">Start automating your job postings today</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="first_name" name="first_name" placeholder="First Name" required>
+                            <label for="first_name"><i class="fas fa-user me-2"></i>First Name</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Last Name" required>
+                            <label for="last_name"><i class="fas fa-user me-2"></i>Last Name</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-floating mt-3">
+                    <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                    <label for="email"><i class="fas fa-envelope me-2"></i>Email address</label>
+                </div>
+                
+                <div class="form-floating mt-3">
+                    <input type="text" class="form-control" id="company_name" name="company_name" placeholder="Company Name">
+                    <label for="company_name"><i class="fas fa-building me-2"></i>Company Name (optional)</label>
+                </div>
+                
+                <div class="form-floating mt-3">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Password" required minlength="8">
+                    <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
+                </div>
+                <div class="password-requirements small text-muted mt-1">
+                    <i class="fas fa-info-circle"></i> Must be at least 8 characters
+                </div>
+                
+                <div class="form-floating mt-3">
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+                    <label for="confirm_password"><i class="fas fa-lock me-2"></i>Confirm Password</label>
+                </div>
+                
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                    <label class="form-check-label" for="terms">
+                        I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 btn-lg mt-4">
+                    <i class="fas fa-user-plus me-2"></i>Create Account
+                </button>
+            </form>
+            
+            <div class="auth-footer mt-4">
+                <p class="mb-0">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+            </div>
+        </div>
+        
+        <div class="auth-info">
+            <div class="auth-info-content">
+                <h3>Join 10,000+ Recruiters</h3>
+                <div class="auth-stats">
+                    <div class="auth-stat">
+                        <h4>50K+</h4>
+                        <small>Jobs Posted</small>
+                    </div>
+                    <div class="auth-stat">
+                        <h4>3</h4>
+                        <small>Platforms</small>
+                    </div>
+                    <div class="auth-stat">
+                        <h4>4.9</h4>
+                        <small>User Rating</small>
+                    </div>
+                </div>
+                <div class="auth-features-list">
+                    <h5>What you'll get:</h5>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Free plan with 5 job posts/month</li>
+                        <li><i class="fas fa-check"></i> Multi-platform automation</li>
+                        <li><i class="fas fa-check"></i> Applicant tracking system</li>
+                        <li><i class="fas fa-check"></i> Email notifications</li>
+                        <li><i class="fas fa-check"></i> Analytics dashboard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

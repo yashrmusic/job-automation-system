@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Job Automation System{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h2>Welcome Back</h2>
+                <p class="text-muted">Sign in to your account to continue</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                    <label for="email"><i class="fas fa-envelope me-2"></i>Email address</label>
+                </div>
+                
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                    <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                        <label class="form-check-label" for="remember">Remember me</label>
+                    </div>
+                    <a href="{{ url_for('forgot_password') }}" class="text-decoration-none">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 btn-lg">
+                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </button>
+            </form>
+            
+            <div class="auth-divider">
+                <span>or continue with</span>
+            </div>
+            
+            <div class="social-login">
+                <button class="btn btn-outline-secondary w-100 mb-2">
+                    <i class="fab fa-google me-2"></i>Google
+                </button>
+            </div>
+            
+            <div class="auth-footer">
+                <p class="mb-0">Don't have an account? <a href="{{ url_for('register') }}">Sign up</a></p>
+            </div>
+        </div>
+        
+        <div class="auth-info">
+            <div class="auth-info-content">
+                <h3>Automate Your Hiring Process</h3>
+                <ul class="auth-features">
+                    <li><i class="fas fa-check-circle"></i> Post to multiple platforms with one click</li>
+                    <li><i class="fas fa-check-circle"></i> Track all applicants in one place</li>
+                    <li><i class="fas fa-check-circle"></i> Schedule recurring job posts</li>
+                    <li><i class="fas fa-check-circle"></i> Get detailed analytics and insights</li>
+                </ul>
+                <div class="auth-testimonial">
+                    <p>"This tool has transformed how we hire. What used to take hours now takes minutes."</p>
+                    <small>- Sarah J., HR Manager</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
